@@ -189,6 +189,16 @@ The file will contain:
 
 ## Changelog
 
+### v1.5.2
+   - Rebuild `libmoonlight-common.so.4` and `libgamestream.so.4` against the
+     ClassicOldSong moonlight-noir fork of moonlight-common-c. Fixes the
+     hang-on-connect against Apollo and Sunshine 0.22+ servers that require
+     `SS_ENC_CONTROL_V2` (12-byte AES-GCM IV with direction bytes) on the
+     control stream. The stock `bin/moonlight` ELF is unchanged; the noir
+     structs were ABI-shimmed to match the d457fbb-era layout the existing
+     binary was compiled against. See `docs/apollo-rebuild-notes.md` for the
+     exact source tree, patches and cross-compile invocation.
+
 ### v1.5.1
    - Move to minor versioning
    - Add new banner logo
